@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright Future Academy School Punjab</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --royal: #1a3a6b;
+  --gold: #c9a227;
+  --gold-light: #f0c84a;
+  --cream: #fdf8f0;
+  --white: #ffffff;
+  --text: #1a1a2e;
+  --muted: #6b7280;
+  --border: rgba(201,162,39,0.2);
+}
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ─── HEADER ─── */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 6%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,22,40,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(201,162,39,0.15);
+  transition: all 0.4s ease;
+}
+
+header.scrolled {
+  height: 68px;
+  background: rgba(10,22,40,0.98);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.logo-emblem {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.logo-text {
+  line-height: 1.1;
+}
+
+.logo-text .school-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.3px;
+}
+
+.logo-text .school-sub {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+nav a {
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+nav a:hover { color: var(--gold); }
+nav a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: var(--gold);
+  color: var(--navy) !important;
+  padding: 9px 22px;
+  border-radius: 6px;
+  font-weight: 600 !important;
+  transition: background 0.3s, transform 0.2s !important;
+}
+
+.nav-cta:hover {
+  background: var(--gold-light) !important;
+  transform: translateY(-1px);
+}
+
+.nav-cta::after { display: none !important; }
+
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('https://images.unsplash.com/photo-1580582932707-520aed937b7b?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  transform: scale(1.05);
+  animation: slowZoom 20s ease-in-out infinite alternate;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1.05); }
+  to   { transform: scale(1.15); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10,22,40,0.92) 0%,
+    rgba(26,58,107,0.75) 50%,
+    rgba(10,22,40,0.85) 100%
+  );
+}
+
+.hero-particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(201,162,39,0.5);
+  border-radius: 50%;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(-100px) translateX(20px); opacity: 0; }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 8%;
+  max-width: 800px;
+  animation: heroReveal 1.2s ease both;
+}
+
+@keyframes heroReveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(201,162,39,0.15);
+  border: 1px solid rgba(201,162,39,0.4);
+  color: var(--gold-light);
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(1.3); }
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+
+.hero h1 .accent {
+  color: var(--gold);
+  display: block;
+}
+
+.hero p {
+  font-size: 18px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 560px;
+  font-weight: 300;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 32px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.3s;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(201,162,39,0.35);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 30px;
+  background: transparent;
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-3px);
+}
+
+.hero-stats {
+  position: absolute;
+  bottom: 60px;
+  right: 8%;
+  display: flex;
+  gap: 0;
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px;
+  overflow: hidden;
+  animation: heroReveal 1.2s 0.3s ease both;
+}
+
+.hero-stat {
+  padding: 22px 32px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.hero-stat:last-child { border-right: none; }
+
+.hero-stat .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+
+.hero-stat .label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+  display: block;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-hint .arrow {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, rgba(201,162,39,0.6));
+  animation: scrollArrow 2s ease-in-out infinite;
+}
+
+@keyframes scrollArrow {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.8); }
+  50%       { opacity: 1; transform: scaleY(1); }
+}
+
+/* ─── SECTIONS ─── */
+section { padding: 100px 8%; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+.section-label::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+/* ─── ABOUT ─── */
+#about {
+  background: white;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.about-image-wrap {
+  position: relative;
+}
+
+.about-image {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  border-radius: 20px;
+  display: block;
+}
+
+.about-image-card {
+  position: absolute;
+  bottom: -24px;
+  right: -24px;
+  background: var(--navy);
+  color: white;
+  padding: 24px 28px;
+  border-radius: 14px;
+  text-align: center;
+  border: 3px solid white;
+  box-shadow: 0 20px 40px rgba(10,22,40,0.25);
+}
+
+.about-image-card .big-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+
+.about-image-card .small-text {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.about-gold-box {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: 100px;
+  height: 100px;
+  background: var(--gold);
+  border-radius: 14px;
+  z-index: -1;
+  opacity: 0.3;
+}
+
+.about-text p {
+  font-size: 16px;
+  line-height: 1.9;
+  color: #4a5568;
+  margin-bottom: 20px;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  background: var(--cream);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.feature-item:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.feature-icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.feature-item h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 3px;
+}
+
+.feature-item p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 !important;
+}
+
+/* ─── COURSES ─── */
+#courses { background: var(--cream); }
+
+.courses-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.courses-header p {
+  max-width: 420px;
+  font-size: 16px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 28px;
+}
+
+.course-card {
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.06);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.course-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 60px rgba(10,22,40,0.12);
+  border-color: rgba(201,162,39,0.3);
+}
+
+.course-card-top {
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card:nth-child(1) .course-card-top { background: linear-gradient(135deg, #e8f4fd, #c8e8fb); }
+.course-card:nth-child(2) .course-card-top { background: linear-gradient(135deg, #fef3e2, #fce4b0); }
+.course-card:nth-child(3) .course-card-top { background: linear-gradient(135deg, #e8fef3, #b8f0d0); }
+.course-card:nth-child(4) .course-card-top { background: linear-gradient(135deg, #fde8f8, #f8c0ec); }
+.course-card:nth-child(5) .course-card-top { background: linear-gradient(135deg, #e8e8fe, #c0c0f8); }
+.course-card:nth-child(6) .course-card-top { background: linear-gradient(135deg, #feeee8, #fcc8b8); }
+
+.course-card-body {
+  padding: 26px;
+}
+
+.course-tag {
+  display: inline-block;
+  background: rgba(201,162,39,0.1);
+  color: #8b6914;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+
+.course-card-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.course-card-body p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.course-card-footer {
+  padding: 16px 26px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+.course-card-footer span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.course-link {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: gap 0.2s;
+}
+
+.course-link:hover { gap: 9px; }
+
+/* ─── STATS ─── */
+.stats-section {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  padding: 90px 8%;
+}
+
+.stats-section::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(201,162,39,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.stats-section::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -50px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(26,58,107,0.5) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.stats-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.stats-left .section-title { color: white; }
+.stats-left p { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-top: 12px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.stat-box {
+  padding: 44px 36px;
+  background: rgba(255,255,255,0.03);
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.stat-box:hover { background: rgba(201,162,39,0.08); }
+
+.stat-box .num {
+  font-family: 'Playfair Display', serif;
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+}
+
+.stat-box .label {
+  font-size: 14px;
+  color: rgba(255,255,255,0.55);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 8px;
+  display: block;
+}
+
+/* ─── TESTIMONIALS ─── */
+#testimonials { background: white; }
+
+.testimonials-header { text-align: center; margin-bottom: 56px; }
+.testimonials-header .section-label { justify-content: center; }
+.testimonials-header .section-label::before { display: none; }
+.testimonials-header .section-label::after { content: ''; width: 28px; height: 2px; background: var(--gold); }
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 28px;
+}
+
+.testimonial-card {
+  padding: 36px;
+  background: var(--cream);
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.3s;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(201,162,39,0.4);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+}
+
+.quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 80px;
+  color: var(--gold);
+  opacity: 0.25;
+  line-height: 0.6;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.testimonial-card p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #4a5568;
+  margin-bottom: 28px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.author-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--royal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.author-info .name {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--navy);
+}
+
+.author-info .role {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* ─── CONTACT ─── */
+#contact { background: var(--cream); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  color: var(--navy);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.contact-info p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+
+.contact-item:hover {
+  border-color: var(--gold);
+  transform: translateX(4px);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-item h4 {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.contact-item p {
+  font-size: 15px;
+  color: var(--navy);
+  font-weight: 500;
+  margin: 0;
+}
+
+.contact-form-card {
+  background: white;
+  padding: 48px;
+  border-radius: 24px;
+  border: 1px solid rgba(0,0,0,0.07);
+  box-shadow: 0 20px 50px rgba(10,22,40,0.08);
+}
+
+.contact-form-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  color: var(--navy);
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  color: var(--text);
+  background: #fafafa;
+  transition: all 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(201,162,39,0.1);
+}
+
+.form-group textarea { resize: vertical; min-height: 130px; }
+
+.btn-submit {
+  width: 100%;
+  padding: 15px;
+  background: var(--navy);
+  color: white;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+  transition: left 0.5s;
+}
+
+.btn-submit:hover::before { left: 100%; }
+.btn-submit:hover { background: var(--royal); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(10,22,40,0.25); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--navy);
+  padding: 60px 8% 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.8;
+  margin-top: 16px;
+  max-width: 260px;
+}
+
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.footer-col a {
+  display: block;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: color 0.2s, padding-left 0.2s;
+}
+
+.footer-col a:hover {
+  color: white;
+  padding-left: 6px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.35);
+}
+
+.footer-socials { display: flex; gap: 12px; }
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.social-btn:hover {
+  background: var(--gold);
+  transform: translateY(-3px);
+}
+
+/* ─── SCROLL REVEAL ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .stats-inner { grid-template-columns: 1fr; gap: 48px; }
+  .about-grid { grid-template-columns: 1fr; gap: 50px; }
+  .about-image-wrap { max-width: 500px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  section { padding: 70px 6%; }
+  header { padding: 0 6%; }
+
+  nav { display: none; flex-direction: column; gap: 16px; position: absolute; top: 80px; left: 0; right: 0; background: var(--navy); padding: 24px 6%; border-top: 1px solid rgba(255,255,255,0.1); }
+  nav.open { display: flex; }
+  nav a { margin: 0; font-size: 16px; }
+  .nav-cta { text-align: center; }
+  .menu-toggle { display: flex; }
+
+  .hero-stats { display: none; }
+  .hero h1 { font-size: 38px; }
+  .hero p { font-size: 16px; }
+
+  .about-features { grid-template-columns: 1fr; }
+  .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .contact-form-card { padding: 30px 24px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div class="hero-particles" id="particles"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#home" class="logo">
+    <div class="logo-emblem">🎓</div>
+    <div class="logo-text">
+      <span class="school-name">Bright Future Academy</span>
+      <span class="school-sub">School Punjab</span>
+    </div>
+  </a>
+  <nav id="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact" class="nav-cta">Apply Now</a>
+  </nav>
+  <div class="menu-toggle" id="menuToggle">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Admissions Open 2026–27</div>
+    <h1>
+      Shape Your Future at
+      <span class="accent">Bright Future Academy</span>
+    </h1>
+    <p>Where knowledge meets character. A premier institution in Punjab delivering world-class education rooted in values, innovation, and excellence.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Apply for Admission ↗</a>
+      <a href="#about" class="btn-secondary">Discover More</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="num">500+</span>
+      <span class="label">Students</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">50+</span>
+      <span class="label">Faculty</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">20+</span>
+      <span class="label">Courses</span>
+    </div>
+    <div class="hero-stat">
+      <span class="num">100%</span>
+      <span class="label">Success Rate</span>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal">
+      <div class="about-gold-box"></div>
+      <img class="about-image"
+           src="https://images.unsplash.com/photo-1577896851231-70ef18881754?q=80&w=800&auto=format&fit=crop"
+           alt="Students at Bright Future Academy"
+           onerror="this.src='https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=800'">
+      <div class="about-image-card">
+        <span class="big-num">15+</span>
+        <span class="small-text">Years of Excellence</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Nurturing Minds, Building Leaders</h2>
+      <p>Bright Future Academy School Punjab is a centre of academic excellence committed to developing well-rounded individuals ready to lead in a changing world. Our experienced faculty, modern infrastructure, and holistic curriculum set us apart.</p>
+      <p>We believe education goes beyond textbooks — it shapes character, builds resilience, and sparks curiosity that lasts a lifetime.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <span class="feature-icon">🔬</span>
+          <div>
+            <h4>Modern Labs</h4>
+            <p>State-of-the-art science and computer labs</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">👩‍🏫</span>
+          <div>
+            <h4>Expert Faculty</h4>
+            <p>50+ qualified and passionate teachers</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🏆</span>
+          <div>
+            <h4>Award-Winning</h4>
+            <p>Recognised for academic & co-curricular excellence</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <span class="feature-icon">🌱</span>
+          <div>
+            <h4>Holistic Growth</h4>
+            <p>Sports, arts, and life skills alongside academics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="courses-header reveal">
+    <div>
+      <div class="section-label">What We Offer</div>
+      <h2 class="section-title">Our Academic Programmes</h2>
+    </div>
+    <p>Carefully designed courses that combine foundational knowledge with practical, real-world application to prepare students for tomorrow.</p>
+  </div>
+  <div class="course-grid">
+    <div class="course-card reveal">
+      <div class="course-card-top">📘</div>
+      <div class="course-card-body">
+        <span class="course-tag">STEM</span>
+        <h3>Science</h3>
+        <p>Hands-on laboratory learning, experiments, and real-world problem-solving with modern equipment.</p>
+      </div>
+      <div class="course-card-footer">
+        <span>Grades 6–12</span>
+        <a href="#contact" class="course-link">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-card-top">📗</div>
+      <div class="course-card-body">
+        <span class="course-tag">STEM</span>
+        <h3>Mathematics</h3>
+        <p>Build analytical thinking, logical reasoning, and strong problem-solving foundations.</p>
+      </div>
+      <div class="course-card-footer">
+        <span>Grades 1–12</span>
+        <a href="#contact" class="course-link">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-card-top">📙</div>
+      <div class="course-card-body">
+        <span class="course-tag">Languages</span>
+        <h3>English</h3>
+        <p>Master communication, literature, and writing with immersive language development programmes.</p>
+      </div>
+      <div class="course-card-footer">
+        <span>All Grades</span>
+        <a href="#contact" class="course-link">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-card-top">🎨</div>
+      <div class="course-card-body">
+        <span class="course-tag">Creative Arts</span>
+        <h3>Visual Arts</h3>
+        <p>Explore creativity through painting, design, music, and performing arts programmes.</p>
+      </div>
+      <div class="course-card-footer">
+        <span>All Grades</span>
+        <a href="#contact" class="course-link">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-card-top">💻</div>
+      <div class="course-card-body">
+        <span class="course-tag">Technology</span>
+        <h3>Computer Science</h3>
+        <p>Programming, digital literacy, and emerging technology skills for the 21st century.</p>
+      </div>
+      <div class="course-card-footer">
+        <span>Grades 4–12</span>
+        <a href="#contact" class="course-link">Enrol →</a>
+      </div>
+    </div>
+    <div class="course-card reveal">
+      <div class="course-card-top">🌍</div>
+      <div class="course-card-body">
+        <span class="course-tag">Social Science</span>
+        <h3>Social Studies</h3>
+        <p>History, geography, civics, and cultural understanding for thoughtful global citizens.</p>
+      </div>
+      <div class="course-card-footer">
+        <span>All Grades</span>
+        <a href="#contact" class="course-link">Enrol →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-section">
+  <div class="stats-inner">
+    <div class="stats-left reveal">
+      <div class="section-label" style="color:var(--gold-light)">By The Numbers</div>
+      <h2 class="section-title" style="color:white">Our Impact Speaks For Itself</h2>
+      <p>Years of dedication have built a legacy of academic excellence and student success across Punjab.</p>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat-box">
+        <span class="num">500+</span>
+        <span class="label">Students Enrolled</span>
+      </div>
+      <div class="stat-box">
+        <span class="num">50+</span>
+        <span class="label">Expert Teachers</span>
+      </div>
+      <div class="stat-box">
+        <span class="num">20+</span>
+        <span class="label">Courses Offered</span>
+      </div>
+      <div class="stat-box">
+        <span class="num">100%</span>
+        <span class="label">Board Pass Rate</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">Student Voices</div>
+    <h2 class="section-title">What Our Community Says</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p>Bright Future Academy gave me the confidence and knowledge to excel in my board exams. The teachers here are genuinely dedicated and always go the extra mile for students.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩‍🎓</div>
+        <div class="author-info">
+          <div class="name">Priya Sharma</div>
+          <div class="role">Class 12 Graduate, 2025</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p>The science labs and technology facilities here are outstanding. My child has developed a genuine love for learning since joining Bright Future Academy.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨</div>
+        <div class="author-info">
+          <div class="name">Rajesh Kumar</div>
+          <div class="role">Parent of Class 9 Student</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <span class="quote-mark">"</span>
+      <p>The holistic environment here — sports, arts, and academics — prepared me for university in a way no other school could have. I am forever grateful.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👨‍🎓</div>
+        <div class="author-info">
+          <div class="name">Arjun Singh</div>
+          <div class="role">Alumni, Now at IIT Delhi</div>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Start Your Journey With Us</h2>
+      <p>We'd love to hear from you. Fill out the form to enquire about admissions, visit the school, or simply learn more about what we offer.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Address</h4>
+            <p>Punjab, India</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone</h4>
+            <p>+91 98765 43210</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <h4>Email</h4>
+            <p>info@summeracademy.edu.in</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Office Hours</h4>
+            <p>Mon–Sat: 8:00 AM – 4:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-card reveal">
+      <h3>Admission Enquiry Form</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student's First Name</label>
+          <input type="text" placeholder="e.g. Aarav">
+        </div>
+        <div class="form-group">
+          <label>Student's Last Name</label>
+          <input type="text" placeholder="e.g. Singh">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Parent / Guardian Email</label>
+        <input type="email" placeholder="you@example.com">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label>Grade Applying For</label>
+          <select>
+            <option value="">Select Grade</option>
+            <option>Grade 1–5</option>
+            <option>Grade 6–8</option>
+            <option>Grade 9–10</option>
+            <option>Grade 11–12</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Your Message</label>
+        <textarea placeholder="Tell us about your enquiry or any questions you have…"></textarea>
+      </div>
+      <button class="btn-submit">Submit Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <div class="logo-emblem">🎓</div>
+        <div class="logo-text">
+          <span class="school-name">Bright Future Academy</span>
+          <span class="school-sub">School Punjab</span>
+        </div>
+      </a>
+      <p>Empowering students with knowledge, values, and the skills to thrive in an ever-changing world.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#courses">Courses</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Programmes</h4>
+      <a href="#courses">Science</a>
+      <a href="#courses">Mathematics</a>
+      <a href="#courses">English</a>
+      <a href="#courses">Computer Science</a>
+      <a href="#courses">Visual Arts</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">Punjab, India</a>
+      <a href="tel:+919876543210">+91 98765 43210</a>
+      <a href="mailto:info@summeracademy.edu.in">info@summeracademy.edu.in</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Bright Future Academy School Punjab. All rights reserved.</p>
+    <div class="footer-socials">
+      <a class="social-btn" href="#">📘</a>
+      <a class="social-btn" href="#">📸</a>
+      <a class="social-btn" href="#">🐦</a>
+      <a class="social-btn" href="#">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── PARTICLES
+const container = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.cssText = `
+    left: ${Math.random() * 100}%;
+    width: ${Math.random() * 3 + 1}px;
+    height: ${Math.random() * 3 + 1}px;
+    animation-duration: ${Math.random() * 15 + 10}s;
+    animation-delay: ${Math.random() * 10}s;
+  `;
+  container.appendChild(p);
+}
+
+// ─── HEADER SCROLL
+window.addEventListener('scroll', () => {
+  document.getElementById('header').classList.toggle('scrolled', scrollY > 60);
+});
+
+// ─── MOBILE MENU
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('nav').classList.toggle('open');
+});
+
+// Close menu on nav link click
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('nav').classList.remove('open'));
+});
+
+// ─── SCROLL REVEAL
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = `${(i % 4) * 0.1}s`;
+  observer.observe(el);
+});
+
+// ─── FORM SUBMIT
+document.querySelector('.btn-submit').addEventListener('click', function () {
+  const inputs = document.querySelectorAll('.contact-form-card input, .contact-form-card textarea, .contact-form-card select');
+  let valid = true;
+  inputs.forEach(i => { if (!i.value.trim()) valid = false; });
+  if (!valid) {
+    this.textContent = '⚠ Please fill all fields';
+    setTimeout(() => this.textContent = 'Submit Enquiry →', 2500);
+    return;
+  }
+  this.textContent = '✓ Enquiry Sent! We\'ll contact you soon.';
+  this.style.background = '#16a34a';
+  inputs.forEach(i => i.value = '');
+  setTimeout(() => {
+    this.textContent = 'Submit Enquiry →';
+    this.style.background = '';
+  }, 4000);
+});
+</script>
+</body>
+</html>
